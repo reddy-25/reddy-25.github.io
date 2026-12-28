@@ -11,6 +11,7 @@
   --ops: #059669;
   --chip: #f1f5f9;
   --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 4px 16px rgba(15, 23, 42, .05);
+  --t-ai: #f3edff; --t-be: #e6f7fb; --t-q: #fff6e5; --t-ops: #e8f8f1; --t-warn: #fdecec; --line: rgba(79, 70, 229, .7); --line-muted: rgba(71, 85, 105, .7); --nav-bg: rgba(248, 250, 252, .85);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -26,6 +27,7 @@
     --ops: #34d399;
     --chip: #1a2340;
     --shadow: none;
+    --t-ai: #221d45; --t-be: #10283a; --t-q: #2a2416; --t-ops: #11292a; --t-warn: #2d1620; --line: rgba(129, 140, 248, .75); --line-muted: rgba(154, 164, 184, .7); --nav-bg: rgba(11, 16, 32, .85);
   }
 }
 :root[data-theme="dark"] {
@@ -41,6 +43,7 @@
   --ops: #34d399;
   --chip: #1a2340;
   --shadow: none;
+  --t-ai: #221d45; --t-be: #10283a; --t-q: #2a2416; --t-ops: #11292a; --t-warn: #2d1620; --line: rgba(129, 140, 248, .75); --line-muted: rgba(154, 164, 184, .7); --nav-bg: rgba(11, 16, 32, .85);
 }
 
 * { box-sizing: border-box; }
@@ -60,7 +63,7 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
 /* nav */
 .nav {
   position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  background: var(--nav-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -276,77 +279,86 @@ code { font: 13px "JetBrains Mono", monospace; background: var(--chip); padding:
 }
 .slideshow:focus-visible { border-color: var(--accent); }
 .slides { display: flex; transition: transform .6s cubic-bezier(.22, .8, .24, 1); touch-action: pan-y; }
-.slide {
-  flex: 0 0 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 28px; padding: 36px 64px 64px; align-items: center; min-width: 0;
+.slide { flex: 0 0 100%; padding: 32px 72px 64px; min-width: 0; }
+.slide-text {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px 32px; align-items: end;
+  margin-bottom: 20px;
 }
 .slide-tag {
-  display: inline-block; font: 600 12px/1 "JetBrains Mono", monospace; text-transform: uppercase;
+  grid-column: 1; justify-self: start;
+  font: 600 12px/1 "JetBrains Mono", monospace; text-transform: uppercase;
   letter-spacing: .05em; color: var(--accent); background: var(--accent-soft); padding: 6px 9px; border-radius: 6px;
 }
-.slide h3 { font-size: clamp(22px, 3vw, 30px); margin: 14px 0 10px; letter-spacing: -.01em; }
-.slide p { color: var(--muted); margin: 0 0 18px; }
-.slide-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.slide h3 { grid-column: 1; font-size: clamp(22px, 3vw, 30px); margin: 10px 0 6px; letter-spacing: -.01em; }
+.slide p { grid-column: 1; color: var(--muted); margin: 0; }
+.slide-stats { grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .slide-stats div { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; }
 .slide-stats b { display: block; font-size: 20px; }
 .slide-stats span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
-.slide-art { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+.slide-art {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+  display: flex; justify-content: center;
+}
 .slide .slide-text > * { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
 .slide.active .slide-text > * { opacity: 1; transform: none; }
 .slide.active .slide-text > :nth-child(2) { transition-delay: .08s; }
 .slide.active .slide-text > :nth-child(3) { transition-delay: .16s; }
 .slide.active .slide-text > :nth-child(4) { transition-delay: .24s; }
-.no-js .slide .slide-text > * { opacity: 1; transform: none; }
 .ss-btn {
-  position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
+  position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%;
   border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 24px; line-height: 1;
   cursor: pointer; z-index: 2;
 }
 .ss-btn:hover { border-color: var(--accent); color: var(--accent); }
-.ss-btn.prev { left: 12px; } .ss-btn.next { right: 12px; }
+.ss-btn.prev { left: 14px; } .ss-btn.next { right: 14px; }
 .ss-dots { position: absolute; bottom: 22px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
 .ss-dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; padding: 0; background: var(--border); cursor: pointer; transition: width .3s, background .3s; }
 .ss-dots button[aria-selected="true"] { width: 26px; background: var(--accent); }
-.ss-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+.ss-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
 .ss-progress i { display: block; height: 100%; width: 0; background: var(--accent); }
 .ss-progress i.run { animation: fill var(--dur, 7s) linear forwards; }
 .slideshow.paused .ss-progress i.run { animation-play-state: paused; }
 @keyframes fill { to { width: 100%; } }
 
 /* diagrams */
-.diagram { width: 100%; height: auto; display: block; font-family: Inter, system-ui, sans-serif; }
-.diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.diagram { width: 100%; max-width: 900px; max-height: 470px; height: auto; display: block; font-family: Inter, system-ui, sans-serif; }
+.diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
 .diagram .node.core rect { stroke: var(--accent); fill: var(--accent-soft); }
-.diagram .node.llm rect { stroke: var(--ai); }
-.diagram .node.db rect { stroke: var(--be); }
-.diagram .node.q rect { stroke: #f59e0b; }
-.diagram .node.gw rect { stroke: var(--ops); }
-.diagram .node.ok rect { stroke: var(--ops); fill: color-mix(in srgb, var(--ops) 14%, var(--surface)); }
-.diagram .node.warn rect { stroke: #ef4444; fill: color-mix(in srgb, #ef4444 10%, var(--surface)); }
+.diagram .node.llm rect { stroke: var(--ai); fill: var(--t-ai); }
+.diagram .node.db rect { stroke: var(--be); fill: var(--t-be); }
+.diagram .node.q rect { stroke: #f59e0b; fill: var(--t-q); }
+.diagram .node.gw rect { stroke: var(--ops); fill: var(--t-ops); }
+.diagram .node.ok rect { stroke: var(--ops); fill: var(--t-ops); }
+.diagram .node.warn rect { stroke: #ef4444; fill: var(--t-warn); }
 .diagram .node.ui rect { stroke: var(--muted); }
 .diagram text { text-anchor: middle; fill: var(--text); }
-.diagram .lbl { font-size: 12.5px; font-weight: 600; }
-.diagram .sub { font-size: 10px; fill: var(--muted); }
-.diagram .edge { font-size: 10px; fill: var(--muted); font-family: "JetBrains Mono", monospace; }
-.diagram .pill rect { fill: var(--chip); stroke: var(--border); }
-.diagram .pill text { font-size: 10.5px; fill: var(--text); dominant-baseline: middle; }
+.diagram .lbl { font-size: 12px; font-weight: 700; }
+.diagram .sub { font-size: 10.5px; fill: var(--muted); font-weight: 500; }
+.diagram .edge { font-size: 10.5px; fill: var(--text); opacity: .75; font-family: "JetBrains Mono", monospace; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.diagram .pill rect { fill: var(--chip); stroke: var(--ops); stroke-opacity: .5; }
+.diagram .pill text { font-size: 10px; font-weight: 600; fill: var(--text); dominant-baseline: middle; }
 .diagram .badge rect { fill: var(--accent-soft); stroke: var(--accent); stroke-dasharray: 4 3; }
-.diagram .big { font-size: 16px; font-weight: 700; fill: var(--accent); }
+.diagram .big { font-size: 17px; font-weight: 700; fill: var(--accent); }
 .diagram .ahead { fill: var(--accent); }
-.diagram .flowline { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 5; animation: dash 1.1s linear infinite; }
-.diagram .flowline.back { stroke: var(--muted); }
+.diagram .flowline { fill: none; stroke: var(--line); stroke-width: 2; }
+.diagram .flowline.back { stroke: var(--line-muted); }
 .diagram .flowline.warnline { stroke: #ef4444; }
-.diagram .flowline.fan { animation-duration: .7s; }
-@keyframes dash { to { stroke-dashoffset: -20; } }
+.diagram .dot { fill: var(--accent); stroke: none; filter: drop-shadow(0 0 4px var(--accent)); }
+.diagram .dot.back { fill: var(--muted); filter: none; }
+.diagram .dot.warnline { fill: #ef4444; filter: drop-shadow(0 0 4px #ef4444); }
 
-@media (max-width: 860px) {
-  .slide { grid-template-columns: 1fr; padding: 24px 20px 64px; gap: 18px; }
-  .slide-art { order: -1; }
-  .ss-btn { top: auto; bottom: 10px; transform: none; width: 34px; height: 34px; font-size: 20px; }
+@media (max-width: 900px) {
+  .slide { padding: 22px 16px 70px; }
+  .slide-text { grid-template-columns: 1fr; }
+  .slide-stats { grid-column: 1; grid-row: auto; margin-top: 14px; }
+  .slide-art { overflow-x: auto; justify-content: flex-start; padding: 10px; }
+  .slide-art .diagram { min-width: 640px; max-height: none; }
+  .ss-btn { top: auto; bottom: 12px; transform: none; width: 36px; height: 36px; font-size: 20px; }
 }
 @media (max-width: 480px) { .slide-stats b { font-size: 17px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .diagram .dot { display: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
