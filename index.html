@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Govardhan Reddy — Software Engineer</title>
+  <meta name="description" content="Govardhan Reddy — Software Engineer building production LLM agents, fault-tolerant distributed backends and self-hosted platform infrastructure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234f46e5'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>GR</text></svg>">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">GR</a>
+      <nav>
+        <a href="#ai">AI</a>
+        <a href="#backend">Backend</a>
+        <a href="#devops">DevOps</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+      <button id="theme" class="theme-btn" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Software Engineer · Rakuten Mobile</p>
+      <h1>Govardhan Reddy</h1>
+      <p class="lead">I build <strong>production LLM agents</strong> (LangGraph, hybrid RAG, MCP),
+        <strong>fault-tolerant distributed backends</strong> in Python, Java, Go and Elixir, and the
+        <strong>self-hosted platforms</strong> they run on — Kubernetes, CI/CD and observability for
+        <strong>1000+ production apps</strong>.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:b.govardhanreddy25@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/reddy-25" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#ai">See the work ↓</a>
+      </div>
+      <div class="stats">
+        <div><b>7.3k</b><span>agent runs / min measured on one 8-core node</span></div>
+        <div><b>4×</b><span>faster knowledge search (1.2 s → 300 ms)</span></div>
+        <div><b>1000+</b><span>production apps deployed across VMs &amp; K8s</span></div>
+        <div><b>30k</b><span>QPM reads served by the ticketing backend</span></div>
+        <div><b>40+</b><span>self-hosted tools run end to end</span></div>
+        <div><b>$4k</b><span>saved every month on GitHub Enterprise seats</span></div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section id="ai" class="block">
+      <div class="block-head">
+        <span class="tag ai">01</span>
+        <h2>AI &amp; LLM Engineering</h2>
+        <p>Agents that do real work against real systems — with the guardrails, cost controls and observability production needs.</p>
+      </div>
+
+      <article class="card feature">
+        <div class="card-top">
+          <h3>Pipeline AI Agent v2 — multi-integration DevOps agent</h3>
+          <span class="where">Rakuten Mobile · 2026 · live in production</span>
+        </div>
+        <p>Designed and built end to end by me: an agentic chat that answers questions and runs tools against
+          <b>Jenkins, Jira, Confluence, JFrog Artifactory/Xray and Kubernetes</b>. Deployed on Kubernetes via Helm and
+          designed for <b>10k conversation runs/min</b> at peak.</p>
+        <div class="grid2">
+          <div>
+            <h4>Agent &amp; tools</h4>
+            <ul>
+              <li>LangGraph agent with a <b>Tool Gateway</b>: per-connection permissions, rate limits, circuit breakers, secret redaction and a full audit log.</li>
+              <li>Write tools are off by default behind <b>4 separate opt-ins</b>.</li>
+              <li><b>Rules-first, zero-LLM tool selection</b> and model routing — Claude Sonnet for chat, Haiku for routing and context compaction.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Hybrid RAG</h4>
+            <ul>
+              <li><b>pgvector HNSW + Postgres full-text</b>, fused with Reciprocal Rank Fusion (k=60), then cross-encoder reranking.</li>
+              <li>Chunker registry, including a <b>Jenkinsfile chunker</b> with guaranteed full line coverage, validated on ~397 real pipelines.</li>
+              <li>Every embedding-model / chunker version gets its own index version with partial HNSW indexes — safe re-indexing.</li>
+              <li>Self-hosted <b>bge-small-en-v1.5</b> embeddings + MiniLM reranker.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Scalable run engine</h4>
+            <ul>
+              <li>Stateless FastAPI + <b>Redis Streams</b> queue: consumer groups, leases, XAUTOCLAIM recovery, max-attempt poison handling.</li>
+              <li>Token streaming over <b>SSE with Last-Event-ID resume</b>; crash-resume that replays only tool calls with no stored result.</li>
+              <li>One active run per conversation; PgBouncer in front of PostgreSQL.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Cost, security &amp; ops</h4>
+            <ul>
+              <li><b>Token ledger</b> per model call, plans with daily token quotas, rate/concurrency/per-run caps (429 + Retry-After).</li>
+              <li>App-level <b>RBAC</b> on top of the company identity provider; Redis sessions, CSRF, Fernet-encrypted connection secrets.</li>
+              <li><b>Prometheus + OpenTelemetry</b>: LLM TTFT, latency, tokens, tool calls, queue wait; admin health API comparing 7 metrics against a 7-day baseline.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="results">
+          <div><b>122 runs/s</b><span>(~7.3k/min) with 1 API + 1 runner process on a single 8-core node, LLM mocked</span></div>
+          <div><b>200</b><span>concurrent clients, zero errors; p95 &lt; 65 ms at 4 clients</span></div>
+          <div><b>13.5 ms</b><span>CPU per run · ~16 Postgres writes · 36 Redis commands · &lt; 170 MB/process</span></div>
+          <div><b>1.2 s → 300 ms</b><span>knowledge search, by serving embedder + reranker on GPUs with Hugging Face TEI and batched inference</span></div>
+        </div>
+        <p class="note">Engineering: modular monolith deployable as microservices (api / runner / scheduler / ingest / k8s-gateway), ports-and-adapters with shared contract tests across memory, Postgres, Redis and PgBouncer (<b>333 tests</b>), minimal multi-stage images gated by JFrog Xray. Next.js UI.</p>
+        <div class="chips"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>pgvector</span><span>PostgreSQL</span><span>Redis Streams</span><span>SSE</span><span>HF TEI</span><span>OpenTelemetry</span><span>Helm</span><span>Next.js</span></div>
+      </article>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><h3>RAG chatbot + Jenkins MCP server</h3><span class="where">Rakuten Mobile</span></div>
+          <p>Retrieval-augmented chatbot (Django, React, MongoDB, Qdrant) with a custom <b>Jenkins MCP server</b> so the model can read and drive pipelines directly.</p>
+          <p class="impact">▲ 40% less time spent developing pipelines</p>
+          <div class="chips"><span>Django</span><span>React</span><span>Qdrant</span><span>MongoDB</span><span>MCP</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Grafana MCP server</h3><span class="where">Rakuten Mobile</span></div>
+          <p>MCP server that lets an LLM query Grafana and <b>create dashboards from a plain-language request</b>, removing hand-built panel JSON.</p>
+          <div class="chips"><span>MCP</span><span>Grafana</span><span>LLM tools</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Ticketing AI assistant</h3><span class="where">Rakuten Mobile</span></div>
+          <p>AI + RAG assistant inside the QZen ticketing system that <b>searches and creates tickets</b>, with every answer scoped to the user's role.</p>
+          <div class="chips"><span>RAG</span><span>RBAC</span><span>Spring Boot</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BACKEND -->
+    <section id="backend" class="block">
+      <div class="block-head">
+        <span class="tag be">02</span>
+        <h2>Backend &amp; Distributed Systems</h2>
+        <p>High-throughput services, reliable messaging and real-time systems in Java, Go, Python and Elixir.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card wide">
+          <div class="card-top"><h3>QZen — internal ticketing platform</h3><span class="where">Rakuten Mobile · Java / Spring Boot</span></div>
+          <ul>
+            <li>Handles <b>30k QPM reads</b> (served from read-only Postgres replicas) and <b>5k QPM writes</b> at peak.</li>
+            <li>Decoupled from external systems with the <b>transactional outbox pattern</b> and idempotent <b>RabbitMQ</b> workers — exponential-backoff retries and a dead-letter queue for failed events.</li>
+            <li>JWT auth with <b>Redis-backed token revocation</b> on logout; integrated with Jenkins for automated ticket flows.</li>
+          </ul>
+          <div class="chips"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Redis</span><span>Outbox</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>Deployment watchdog agent</h3><span class="where">Rakuten Mobile · Go</span></div>
+          <p>Go agent that follows every deployment across multiple clusters from start to finish and <b>rolls back automatically</b> when health checks fail.</p>
+          <div class="chips"><span>Go</span><span>Kubernetes</span><span>Jenkins</span></div>
+        </article>
+
+        <article class="card wide">
+          <div class="card-top"><h3>B2B hotel booking engine</h3><span class="where">Travel-tech platform · Elixir / Phoenix</span></div>
+          <p>Platform connecting travel agents to <b>15+ hotel suppliers</b> (Booking.com, Agoda, Expedia Rapid, Hotelbeds, Dida, DOTW, HotelsPro, Bonotel, Hyperguest…). Multi-tenant: each agent's API key carries its suppliers, markup, commission and GST/VAT settings.</p>
+          <div class="flow">
+            <div><b>Search</b><span>Parallel calls to every configured supplier, pricing pipeline applied (markup → commission → GST → VAT), currency from a Redis ROE cache, results stored in Redis under a TTL'd search_id.</span></div>
+            <div><b>Recheck</b><span>Live re-confirmation of price and cancellation policy; expired rate keys swapped for new ones with price_changed / cp_changed flags.</span></div>
+            <div><b>Book</b><span>Session validation, Redis request-hash dedup against double booking, final pricing, payment handling, supplier booking, persisted to YugabyteDB, audit trail via RabbitMQ → OpenSearch + ClickHouse.</span></div>
+          </div>
+          <ul>
+            <li><b>300+ hub servers</b> as Erlang/Elixir distributed nodes, clustered per partner, behind Kong (API-key auth, rate limiting, routing).</li>
+            <li>Currency service rejects and alerts on &gt;5% rate swings before they reach prices.</li>
+            <li>Elixir/Phoenix static-data mapping (GIATA) that <b>automated 90% of manual hotel mapping</b>.</li>
+          </ul>
+          <div class="chips"><span>Elixir</span><span>Phoenix</span><span>OTP</span><span>Redis</span><span>RabbitMQ</span><span>YugabyteDB</span><span>ClickHouse</span><span>Kong</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3>Real-time logistics platform</h3><span class="where">Logistics / last-mile delivery · Elixir</span></div>
+          <ul>
+            <li>Live last-mile delivery dashboard over <b>Phoenix WebSockets</b>.</li>
+            <li>Event-driven <b>invoice generation with Kafka</b> during delivery.</li>
+            <li>Warehouse-to-warehouse load movement workflows.</li>
+          </ul>
+          <div class="chips"><span>Elixir</span><span>WebSockets</span><span>Kafka</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEVOPS -->
+    <section id="devops" class="block">
+      <div class="block-head">
+        <span class="tag ops">03</span>
+        <h2>DevOps, SRE &amp; Platform</h2>
+        <p>Kubernetes, CI/CD, IaC and observability — mostly self-hosted, highly available, and automated.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><h3>VM → Kubernetes migration</h3><span class="where">Rakuten Mobile · 2026</span></div>
+          <p>Migrated Ansible-driven VM production deployments to the <b>Robin Kubernetes</b> platform — <b>1000+ apps</b> across VMs and K8s.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Jenkins deployment automation</h3><span class="where">Rakuten Mobile</span></div>
+          <p>Scripts that deploy <b>thousands of production apps</b> with backups and automatic fallbacks — deployment time cut <b>from weeks to hours</b>. Parallel backups and upgrades of <b>1600+ production clusters</b> with Jenkins + MinIO.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>CI/CD for telecom vendors</h3><span class="where">Rakuten Mobile</span></div>
+          <p>Pipelines for <b>Oracle, Mavenir, Cisco and Nokia</b> workloads; rolled out CloudBees Jenkins Operations Center for <b>45% better build efficiency</b>.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Cost &amp; artifact platform</h3><span class="where">Rakuten Mobile</span></div>
+          <p>Automated removal of inactive GitHub Enterprise users — <b>$4,000/month saved</b>. Stood up JFrog Artifactory on Robin Cloud with CloudNativePG + MinIO.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Fleet management at scale</h3><span class="where">Rakuten Mobile</span></div>
+          <p>Deployed and managed production apps on <b>1000+ VMs</b> with Ansible — configuration management and fallbacks. Ran <b>20+ self-hosted HA tools</b>: ClickHouse, RabbitMQ, GitLab + runners, GitHub runners, HAProxy, Nginx, JFrog, Jenkins, OpenSearch.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Self-hosted platform, 40+ tools</h3><span class="where">Travel-tech platform · sole infra owner</span></div>
+          <p>Owned the whole stack on <b>300+ physical servers</b>: self-hosted Kubernetes (internal + production clusters), ArgoCD GitOps, CNPG HA Postgres, Kafka, RabbitMQ (3-node), ClickHouse (3 read + 3 write nodes), OpenSearch ingesting <b>200 GB/day</b>, Authentik SSO, defguard VPN for 5 offices, Kong, HAProxy, Cloudflare CDN, n8n, Plane, Sentry.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Reliability &amp; cost wins</h3><span class="where">Travel-tech platform</span></div>
+          <ul>
+            <li>ClickHouse + RabbitMQ clusters at <b>99.99% uptime</b>.</li>
+            <li>Multi-cluster K8s in <b>3 AWS locations</b> with Terraform for fault tolerance.</li>
+            <li>3-node <b>YugabyteDB</b> cluster; moved databases from cloud to in-house to cut costs.</li>
+            <li>Ansible Tower across 130+ servers — <b>80% less manual work</b>.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Observability pipelines</h3><span class="where">Travel-tech platform</span></div>
+          <p>Prometheus, Thanos, Grafana, Loki, Grafana Alloy and Vector. HAProxy logs shipped via Vector into ClickHouse and Metabase — used to find and cut <b>30% of request latency</b>.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>GitOps on Google Cloud</h3><span class="where">Logistics platform</span></div>
+          <p>GitLab CI/CD + ArgoCD deployments to <b>GKE</b>; all GCP resources as <b>Terraform</b> IaC so environments can be created and destroyed on demand.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="block">
+      <div class="block-head"><h2>Experience</h2></div>
+      <ol class="timeline">
+        <li>
+          <div class="t-head"><h3>Software Engineer 3 — Rakuten Mobile</h3><span>Jul 2026 – Present</span></div>
+          <p>Pipeline AI Agent v2 (design → production), VM → Kubernetes migration of 1000+ production apps.</p>
+        </li>
+        <li>
+          <div class="t-head"><h3>Software Engineer 2 — Rakuten Mobile</h3><span>Jan 2024 – Jul 2026</span></div>
+          <p>QZen ticketing backend, RAG chatbot + Jenkins/Grafana MCP servers, Go deployment agent, Jenkins automation for 1000s of apps, CI/CD for telecom vendors, 20+ HA tools.</p>
+        </li>
+        <li>
+          <div class="t-head"><h3>Software Engineer — Backend &amp; Infrastructure, travel-tech</h3><span>Apr 2023 – Dec 2023</span></div>
+          <p>Elixir B2B hotel booking engine; sole owner of a 40+ tool self-hosted platform on 300+ servers.</p>
+        </li>
+        <li>
+          <div class="t-head"><h3>Software Developer — Backend &amp; DevOps, logistics</h3><span>May 2022 – Mar 2023 · remote</span></div>
+          <p>Real-time delivery dashboards, Kafka invoicing, GitOps on GKE with Terraform.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="block">
+      <div class="block-head"><h2>Skills</h2></div>
+      <div class="skills">
+        <div><h4>AI / LLM</h4><p>LangGraph, LangChain, RAG (hybrid, RRF, reranking), MCP servers, pgvector, Qdrant, HF TEI, embeddings, Claude, PyTorch, TensorFlow</p></div>
+        <div><h4>Languages</h4><p>Python, Java, Go, Elixir, SQL, TypeScript, Rust (Axum), C/C++</p></div>
+        <div><h4>Backend</h4><p>FastAPI, Spring Boot, Phoenix, Django, Next.js, React, REST, WebSockets, SSE</p></div>
+        <div><h4>Data</h4><p>PostgreSQL, ClickHouse, YugabyteDB, Redis, MongoDB, MySQL, Elasticsearch, OpenSearch, Meilisearch</p></div>
+        <div><h4>Messaging</h4><p>Kafka, RabbitMQ, Redis Streams</p></div>
+        <div><h4>Platform</h4><p>Kubernetes, Helm, Docker, Podman, ArgoCD, Terraform, Ansible / Tower, Jenkins, GitLab CI, GitHub runners, JFrog</p></div>
+        <div><h4>Cloud &amp; Network</h4><p>AWS (EKS, RDS), Google Cloud (GKE), Cloudflare, Kong, HAProxy, Nginx, Authentik, defguard</p></div>
+        <div><h4>Observability</h4><p>Prometheus, Grafana, Thanos, Loki, Tempo, Alloy, Vector, OpenTelemetry, Sentry</p></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="block">
+      <div class="block-head"><h2>Education &amp; Achievements</h2></div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><h3>M.Tech, Communications Engineering</h3><span class="where">IIT Bombay · 2021 – 2023</span></div>
+          <p class="impact">CPI 9.7 / 10</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>B.Tech, Electrical Engineering</h3><span class="where">IIT Dharwad · 2017 – 2021</span></div>
+          <p class="impact">CPI 8.87 / 10</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Achievements</h3><span class="where">&nbsp;</span></div>
+          <ul>
+            <li>JEE Main 2017 — <b>98.2 percentile</b></li>
+            <li>JEE Advanced 2017 — <b>95.44 percentile</b></li>
+            <li>Intermediate (APBIE), Sri Chaitanya — <b>985 / 1000</b></li>
+            <li>Promoted SE-2 → <b>SE-3</b> at Rakuten Mobile (2026)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>Let's talk</h2>
+      <p>Open to AI engineering and backend roles.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:b.govardhanreddy25@gmail.com">b.govardhanreddy25@gmail.com</a>
+        <a class="btn" href="https://github.com/reddy-25" target="_blank" rel="noopener">github.com/reddy-25</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Govardhan Reddy</footer>
+  <script src="assets/main.js"></script>
+</body>
+</html>
