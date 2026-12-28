@@ -66,7 +66,7 @@
   }
 
   // reveal on scroll
-  var targets = document.querySelectorAll('.card, .infra > div, .logos, .timeline li, .skills > div, .block-head, .slideshow, .stats > div');
+  var targets = document.querySelectorAll('.card, .logos, .timeline li, .skills > div, .block-head, .project, .stats > div');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -81,60 +81,61 @@
     io.observe(el);
   });
 
-  // slideshow
-  var ss = document.querySelector('.slideshow');
-  if (!ss) return;
-  var track = ss.querySelector('.slides'), slides = ss.querySelectorAll('.slide');
-  var dots = ss.querySelector('.ss-dots'), bar = ss.querySelector('.ss-progress i');
-  var idx = 0, timer = null, DUR = 7000, hovering = false, visible = false;
-  ss.style.setProperty('--dur', DUR / 1000 + 's');
+  // slideshows (one per project)
+  document.querySelectorAll('.slideshow').forEach(function (ss) {
+    var track = ss.querySelector('.slides'), slides = ss.querySelectorAll('.slide');
+    var dots = ss.querySelector('.ss-dots'), bar = ss.querySelector('.ss-progress i');
+    var cur = ss.querySelector('.ss-count .cur');
+    var idx = 0, timer = null, DUR = 8000, hovering = false, visible = false;
+    ss.style.setProperty('--dur', DUR / 1000 + 's');
 
-  slides.forEach(function (_, i) {
-    var b = document.createElement('button');
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-label', 'Slide ' + (i + 1));
-    b.addEventListener('click', function () { go(i); });
-    dots.appendChild(b);
-  });
-
-  function go(i) {
-    idx = (i + slides.length) % slides.length;
-    track.style.transform = 'translateX(' + (-100 * idx) + '%)';
-    slides.forEach(function (s, j) {
-      s.classList.toggle('active', j === idx);
-      s.setAttribute('aria-hidden', j === idx ? 'false' : 'true');
+    slides.forEach(function (_, i) {
+      var b = document.createElement('button');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Slide ' + (i + 1));
+      b.addEventListener('click', function () { go(i); });
+      dots.appendChild(b);
     });
-    dots.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-selected', j === idx); });
-    restart();
-  }
-  function restart() {
-    clearTimeout(timer);
-    bar.classList.remove('run'); void bar.offsetWidth;
-    if (still || hovering || !visible) { ss.classList.add('paused'); return; }
-    ss.classList.remove('paused');
-    bar.classList.add('run');
-    timer = setTimeout(function () { go(idx + 1); }, DUR);
-  }
+    if (slides.length < 2) ss.classList.add('single');
 
-  ss.querySelector('.prev').addEventListener('click', function () { go(idx - 1); });
-  ss.querySelector('.next').addEventListener('click', function () { go(idx + 1); });
-  ss.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') go(idx - 1);
-    if (e.key === 'ArrowRight') go(idx + 1);
+    function go(i) {
+      idx = (i + slides.length) % slides.length;
+      track.style.transform = 'translateX(' + (-100 * idx) + '%)';
+      slides.forEach(function (s, j) {
+        s.classList.toggle('active', j === idx);
+        s.setAttribute('aria-hidden', j === idx ? 'false' : 'true');
+      });
+      dots.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-selected', j === idx); });
+      if (cur) cur.textContent = idx + 1;
+      restart();
+    }
+    function restart() {
+      clearTimeout(timer);
+      bar.classList.remove('run'); void bar.offsetWidth;
+      if (still || hovering || !visible || slides.length < 2) { ss.classList.add('paused'); return; }
+      ss.classList.remove('paused');
+      bar.classList.add('run');
+      timer = setTimeout(function () { go(idx + 1); }, DUR);
+    }
+
+    ss.querySelector('.prev').addEventListener('click', function () { go(idx - 1); });
+    ss.querySelector('.next').addEventListener('click', function () { go(idx + 1); });
+    ss.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(idx - 1);
+      if (e.key === 'ArrowRight') go(idx + 1);
+    });
+    ss.addEventListener('mouseenter', function () { hovering = true; restart(); });
+    ss.addEventListener('mouseleave', function () { hovering = false; restart(); });
+
+    var x0 = null;
+    track.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+    track.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+    });
+
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; restart(); }, { threshold: 0.35 }).observe(ss);
+    go(0);
   });
-  ss.addEventListener('mouseenter', function () { hovering = true; restart(); });
-  ss.addEventListener('mouseleave', function () { hovering = false; restart(); });
-
-  // swipe
-  var x0 = null;
-  track.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
-  track.addEventListener('pointerup', function (e) {
-    if (x0 === null) return;
-    var dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
-  });
-
-  // only autoplay while on screen
-  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; restart(); }, { threshold: 0.3 }).observe(ss);
-  go(0);
 })();
