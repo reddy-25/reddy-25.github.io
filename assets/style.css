@@ -205,3 +205,22 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px
 .infra li { margin: 5px 0; }
 code { font: 13px "JetBrains Mono", monospace; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
 @media (max-width: 600px) { .infra { grid-template-columns: 1fr; } }
+
+/* toolbox logos */
+.tb-group {
+  font: 600 12px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--muted); margin: 22px 0 10px;
+}
+.logos { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.logo {
+  display: flex; align-items: center; gap: 10px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-width: 0;
+}
+.logo img { width: 24px; height: 24px; flex-shrink: 0; }
+.logo span { font-size: 13.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.logo .init {
+  width: 24px; height: 24px; flex-shrink: 0; border-radius: 6px; background: var(--accent-soft); color: var(--accent);
+  font: 700 10px/24px "JetBrains Mono", monospace; text-align: center; font-style: normal;
+}
+:root[data-theme="dark"] .logo img.mono { filter: invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo img.mono { filter: invert(1); } }
