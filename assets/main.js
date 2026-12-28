@@ -66,7 +66,7 @@
   }
 
   // reveal on scroll
-  var targets = document.querySelectorAll('.card, .logos, .timeline li, .skills > div, .block-head, .project, .stats > div');
+  var targets = document.querySelectorAll('.card, .pcard, .logos, .timeline li, .skills > div, .block-head, .project-head, .slideshow, .stats > div');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;

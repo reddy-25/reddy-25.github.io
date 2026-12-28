@@ -417,3 +417,23 @@ code { font: 13px "JetBrains Mono", monospace; background: var(--chip); padding:
 
 .diagram .tend { text-anchor: end; }
 .diagram .tstart { text-anchor: start; }
+
+/* static project cards (projects that don't need a slideshow) */
+.pgrid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.pcard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+  box-shadow: var(--shadow); min-width: 0; display: flex; flex-direction: column; align-items: flex-start;
+}
+#ai .pcard { border-top: 3px solid var(--ai); }
+#backend .pcard { border-top: 3px solid var(--be); }
+#devops .pcard { border-top: 3px solid var(--ops); }
+.pcard .slide-art { width: 100%; margin-bottom: 14px; padding: 10px; }
+.pcard .slide-art .diagram { max-height: 300px; }
+.pcard .mgrid { padding: 0; gap: 8px; }
+.pcard .mgrid div { padding: 16px 10px; }
+.pcard .mgrid b { font-size: 26px; }
+.pcard h4 { font-size: 18px; margin: 10px 0 6px; }
+.pcard p { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+.pcard .slide-stats { width: 100%; margin-top: auto; }
+.pcard .diagram .bar, .pcard .stack .tile, .pcard .mgrid div { animation: none; }
+.pcard.in .diagram .bar { animation: grow 1.1s cubic-bezier(.22, .8, .24, 1) both; }
