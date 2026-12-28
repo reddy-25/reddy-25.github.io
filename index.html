@@ -236,6 +236,79 @@
           <p>GitLab CI/CD + ArgoCD deployments to <b>GKE</b>; all GCP resources as <b>Terraform</b> IaC so environments can be created and destroyed on demand.</p>
         </article>
       </div>
+
+      <h3 class="sub-head">Infrastructure I build and run — in depth</h3>
+      <p class="sub-lead">Everything below is self-hosted, version-controlled and deployed through CI — <b>492 monitored targets</b>, <b>25 partner clusters</b>, <b>234 Ansible playbooks</b>, across Hetzner, Scaleway, AWS, Exoscale and an OpenStack cloud.</p>
+      <div class="infra">
+        <div>
+          <h4>Edge, gateways &amp; traffic</h4>
+          <ul>
+            <li><b>HAProxy</b> built from source (Lua, Prometheus exporter) — 8 load balancers split by role (public API, versioned API routing, CDN, RabbitMQ/ClickHouse, private-network apps), configs shipped by GitLab CI.</li>
+            <li><b>Kong</b> in 4 deployments (prod, internal, bare-metal, K8s) managed as <b>Terraform</b>: API-key auth, rate limiting, IP allowlists, login throttling and abuse bans.</li>
+            <li><b>Redis HA</b> (operator, 1 master + 2 replicas + 3 Sentinels, 5 s failover) holding Kong's shared ban/throttle counters across gateway pods.</li>
+            <li><b>Squid</b> outbound proxies for supplier IP whitelisting — MR → CI → Tower → <code>squid -k parse</code> validation → reload.</li>
+            <li><b>Cloudflare</b> DNS/CDN/WAF, NGINX Ingress, cert-manager and certificate rotation across LBs.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kubernetes &amp; GitOps</h4>
+          <ul>
+            <li>Multiple clusters — internal apps, production, bare-metal Hetzner, managed Scaleway, <b>AWS EKS via Terraform</b>, OpenStack.</li>
+            <li><b>ArgoCD</b> app-of-apps per cluster, applied from GitLab CI, with <b>argocd-image-updater</b> for automatic image rollouts.</li>
+            <li>Helm-vendored charts (Alloy, Plane, YugabyteDB, defguard) pinned and reviewed via MRs.</li>
+            <li><b>Portainer</b> for the Docker estate that hasn't moved to K8s yet.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Data stores</h4>
+          <ul>
+            <li><b>PostgreSQL</b>: CloudNativePG on K8s, plus a bare-metal primary/replica with <b>PgBouncer</b>, read/write split at the LB, daily off-site backups and tested restores.</li>
+            <li>Database migration from Scaleway to <b>AWS RDS</b>; YugabyteDB → PostgreSQL schema migration.</li>
+            <li><b>ClickHouse</b> (3 read + 3 write nodes), <b>YugabyteDB</b>, Redis (master/replica), Meilisearch.</li>
+            <li><b>OpenSearch 3.x</b> with <b>Authentik OIDC → JWT → role mapping → document-level security</b>, so each team sees only its own data; Elasticsearch ILM/ISM retention.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Messaging &amp; pipelines</h4>
+          <ul>
+            <li><b>RabbitMQ</b> 3-node cluster and <b>Kafka</b>.</li>
+            <li><b>Vector</b> pipelines from RabbitMQ to ClickHouse and OpenSearch, each with its own <b>dead-letter queue</b>.</li>
+            <li>Webhook relay that turns Portainer, AppSignal, service start/stop, Tower and sync-failure events into <b>Mattermost</b> alerts.</li>
+            <li><b>n8n</b> workflow automation.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Observability</h4>
+          <ul>
+            <li>Central <b>Prometheus + Thanos</b> scraping <b>492 targets</b>; <b>Grafana Alloy</b> DaemonSets in every cluster remote-writing metrics (cAdvisor, CNPG) and shipping pod logs to <b>Loki</b>.</li>
+            <li>Promtail on VMs, Grafana dashboards and alerts, <b>PagerDuty</b> on-call, <b>Gatus</b> uptime checks, Sentry and AppSignal for apps.</li>
+            <li>BI on the same data: <b>Metabase</b> and <b>Apache Superset</b> over ClickHouse/Postgres.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Security &amp; compliance</h4>
+          <ul>
+            <li><b>PCI-DSS</b> compliance evidence and remediation, two audit cycles.</li>
+            <li><b>Authentik</b> SSO (OIDC/LDAP) in front of internal tools; <b>defguard</b> WireGuard VPN for 5 offices with VPN-only admin endpoints.</li>
+            <li><b>OpenVAS</b> vulnerability scanning, <b>auditd</b> rules, jump-host access, credential rotation runbooks.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Fleet automation</h4>
+          <ul>
+            <li><b>Ansible AWX/Tower</b> with <b>234 playbooks</b>: OS bootstrap, app deploys, cron, backups, user/SSH-key management.</li>
+            <li>Bare-metal provisioning on <b>Hetzner Robot</b> — rescue-mode installs, firewalls, <b>vSwitch VLAN</b> planning, private networking.</li>
+            <li>Standard runbook to bring up a new production server end to end (OS → inventory → network → agents → DNS → deploy).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Team tooling (self-hosted)</h4>
+          <ul>
+            <li><b>GitLab</b> + runners, <b>Plane</b> (tickets), Wiki, Mattermost, pgAdmin, SendGrid.</li>
+            <li><b>Bionic-GPT</b> — a self-hosted LLM chat for the team.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- EXPERIENCE -->
@@ -250,14 +323,6 @@
           <div class="t-head"><h3>Software Engineer 2 — Rakuten Mobile</h3><span>Jan 2024 – Jul 2026</span></div>
           <p>QZen ticketing backend, RAG chatbot + Jenkins/Grafana MCP servers, Go deployment agent, Jenkins automation for 1000s of apps, CI/CD for telecom vendors, 20+ HA tools.</p>
         </li>
-        <li>
-          <div class="t-head"><h3>Software Engineer — Backend &amp; Infrastructure, travel-tech</h3><span>Apr 2023 – Dec 2023</span></div>
-          <p>Elixir B2B hotel booking engine; sole owner of a 40+ tool self-hosted platform on 300+ servers.</p>
-        </li>
-        <li>
-          <div class="t-head"><h3>Software Developer — Backend &amp; DevOps, logistics</h3><span>May 2022 – Mar 2023 · remote</span></div>
-          <p>Real-time delivery dashboards, Kafka invoicing, GitOps on GKE with Terraform.</p>
-        </li>
       </ol>
     </section>
 
@@ -270,9 +335,9 @@
         <div><h4>Backend</h4><p>FastAPI, Spring Boot, Phoenix, Django, Next.js, React, REST, WebSockets, SSE</p></div>
         <div><h4>Data</h4><p>PostgreSQL, ClickHouse, YugabyteDB, Redis, MongoDB, MySQL, Elasticsearch, OpenSearch, Meilisearch</p></div>
         <div><h4>Messaging</h4><p>Kafka, RabbitMQ, Redis Streams</p></div>
-        <div><h4>Platform</h4><p>Kubernetes, Helm, Docker, Podman, ArgoCD, Terraform, Ansible / Tower, Jenkins, GitLab CI, GitHub runners, JFrog</p></div>
-        <div><h4>Cloud &amp; Network</h4><p>AWS (EKS, RDS), Google Cloud (GKE), Cloudflare, Kong, HAProxy, Nginx, Authentik, defguard</p></div>
-        <div><h4>Observability</h4><p>Prometheus, Grafana, Thanos, Loki, Tempo, Alloy, Vector, OpenTelemetry, Sentry</p></div>
+        <div><h4>Platform</h4><p>Kubernetes, Helm, Docker, Podman, ArgoCD, Terraform, Ansible / Tower, Jenkins, GitLab CI, GitHub runners, JFrog, cert-manager, Portainer</p></div>
+        <div><h4>Cloud &amp; Network</h4><p>AWS (EKS, RDS), Google Cloud (GKE), Cloudflare, Hetzner, Scaleway, Exoscale, OpenStack, Kong, HAProxy, Nginx, Squid, Authentik, defguard (WireGuard)</p></div>
+        <div><h4>Observability</h4><p>Prometheus, Grafana, Thanos, Loki, Tempo, Alloy, Vector, Promtail, OpenTelemetry, Sentry, PagerDuty, Gatus, Metabase, Superset</p></div>
       </div>
     </section>
 

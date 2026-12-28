@@ -191,3 +191,17 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px
   .card, .card.feature { padding: 16px; }
   .contact .btn { width: 100%; word-break: break-all; }
 }
+
+/* infra deep dive */
+.sub-head { font-size: 22px; margin: 40px 0 6px; }
+.sub-lead { color: var(--muted); margin: 0 0 18px; max-width: 760px; }
+.infra { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.infra > div {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ops);
+  border-radius: 12px; padding: 18px 20px; min-width: 0;
+}
+.infra h4 { font-size: 15px; margin-bottom: 8px; }
+.infra ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+.infra li { margin: 5px 0; }
+code { font: 13px "JetBrains Mono", monospace; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 600px) { .infra { grid-template-columns: 1fr; } }
