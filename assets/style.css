@@ -437,3 +437,4 @@ code { font: 13px "JetBrains Mono", monospace; background: var(--chip); padding:
 .pcard .slide-stats { width: 100%; margin-top: auto; }
 .pcard .diagram .bar, .pcard .stack .tile, .pcard .mgrid div { animation: none; }
 .pcard.in .diagram .bar { animation: grow 1.1s cubic-bezier(.22, .8, .24, 1) both; }
+.project-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 18px; }
